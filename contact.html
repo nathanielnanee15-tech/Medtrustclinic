@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MedTrust Family Clinic - Contact</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===== NAVIGATION BAR ===== -->
+  <nav>
+    <div class="logo">
+      <span class="cross">✚</span>
+      MedTrust Family Clinic
+    </div>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="contact.html" class="active">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- ===== PAGE HEADER ===== -->
+  <div class="page-header">
+    <h1>Contact Us</h1>
+    <p>Get in touch or book an appointment with our clinic today.</p>
+  </div>
+
+  <!-- ===== CONTACT SECTION ===== -->
+  <section>
+    <div class="contact-section">
+
+      <!-- Contact Form -->
+      <div class="contact-form">
+        <h2>Send Us a Message</h2>
+
+        <div class="form-group">
+          <label for="full-name">Full Name</label>
+          <input type="text" id="full-name" name="full-name" placeholder="Enter your full name" />
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" name="email" placeholder="Enter your email address" />
+        </div>
+
+        <div class="form-group">
+          <label for="phone">Phone Number</label>
+          <input type="tel" id="phone" name="phone" placeholder="+231 770 000 000" />
+        </div>
+
+        <div class="form-group">
+          <label for="service">Service Needed</label>
+          <select id="service" name="service">
+            <option value="">-- Select a service --</option>
+            <option value="checkup">General Checkup</option>
+            <option value="maternal">Maternal Care</option>
+            <option value="child">Child Health / Pediatrics</option>
+            <option value="emergency">Emergency Care</option>
+            <option value="lab">Laboratory Tests</option>
+            <option value="pharmacy">Pharmacy</option>
+            <option value="dental">Dental Care</option>
+            <option value="eye">Eye Examination</option>
+            <option value="counseling">Counseling / Mental Health</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="message">Your Message</label>
+          <textarea id="message" name="message" placeholder="Write your message or describe your health concern..."></textarea>
+        </div>
+
+        <button class="btn btn-green" id="submit-btn" onclick="submitForm()">Send Message</button>
+
+        <p id="form-feedback" style="margin-top: 16px; color: var(--green-main); font-weight: 600; display: none;">
+          ✅ Thank you! Your message has been sent. We will contact you shortly.
+        </p>
+      </div>
+
+      <!-- Contact Info -->
+      <div class="contact-info">
+        <h2>Our Contact Details</h2>
+
+        <div class="info-item">
+          <div class="info-icon">📍</div>
+          <div class="info-text">
+            <strong>Address</strong>
+            <span>12 Health Avenue, Sinkor<br>Monrovia, Liberia</span>
+          </div>
+        </div>
+
+        <div class="info-item">
+          <div class="info-icon">📞</div>
+          <div class="info-text">
+            <strong>Phone</strong>
+            <span>+231 770 123 456<br>+231 880 987 654</span>
+          </div>
+        </div>
+
+        <div class="info-item">
+          <div class="info-icon">✉️</div>
+          <div class="info-text">
+            <strong>Email</strong>
+            <span>info@medtrustclinic.com<br>appointments@medtrustclinic.com</span>
+          </div>
+        </div>
+
+        <div class="info-item">
+          <div class="info-icon">🕐</div>
+          <div class="info-text">
+            <strong>Working Hours</strong>
+            <span>Mon – Fri: 8:00 AM – 6:00 PM<br>Saturday: 9:00 AM – 4:00 PM<br>Sunday: 10:00 AM – 2:00 PM</span>
+          </div>
+        </div>
+
+        <!-- Map Placeholder -->
+        <div class="map-container">
+          <div class="map-placeholder">
+            📍 MedTrust Family Clinic<br>Sinkor, Monrovia, Liberia
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <div class="footer-logo">✚ MedTrust Family Clinic</div>
+    <p>Caring for your family's health with trust and compassion.</p>
+    <div class="footer-links">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="services.html">Services</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <p>&copy; 2026 MedTrust Family Clinic. All Rights Reserved.</p>
+    <p>Monrovia, Liberia &nbsp;|&nbsp; Tel: +231 770 123 456 &nbsp;|&nbsp; info@medtrustclinic.com</p>
+  </footer>
+
+  <!-- ===== BASIC JAVASCRIPT ===== -->
+  <script>
+    function submitForm() {
+      var name = document.getElementById('full-name').value.trim();
+      var email = document.getElementById('email').value.trim();
+      var message = document.getElementById('message').value.trim();
+
+      if (name === '' || email === '' || message === '') {
+        alert('Please fill in your Name, Email, and Message before submitting.');
+        return;
+      }
+
+      var feedback = document.getElementById('form-feedback');
+      feedback.style.display = 'block';
+
+      document.getElementById('full-name').value = '';
+      document.getElementById('email').value = '';
+      document.getElementById('phone').value = '';
+      document.getElementById('service').value = '';
+      document.getElementById('message').value = '';
+    }
+  </script>
+
+</body>
+</html>
